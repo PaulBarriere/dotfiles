@@ -11,14 +11,14 @@ check_update: true
 # Whether or not to display hyperlink escape characters when listing items like issues or merge requests. Set to TRUE to display hyperlinks in TTYs only. Force hyperlinks by setting FORCE_HYPERLINKS=1 as an environment variable.
 display_hyperlinks: false
 # Default GitLab hostname to use.
-host: {{ (keepassxc "edf_glab_token").UserName }}
+host: si-devops-gitlab.edf.fr
 # Set to true (1) to disable prompts, or false (0) to enable them.
 no_prompt: false
 # Configuration specific for GitLab instances.
 hosts:
     si-devops-gitlab.edf.fr:
         token: {{ (keepassxc "edf_glab_token").Password }}
-        api_host: {{ (keepassxc "edf_glab_token").UserName }}
+        api_host: si-devops-gitlab.edf.fr
         git_protocol: https
         api_protocol: https
-        user: {{ (keepassxc "compte_bureautique_edf_url_encoded").UserName }}
+        user: {{ (keepassxc "edf_glab_token").UserName }}

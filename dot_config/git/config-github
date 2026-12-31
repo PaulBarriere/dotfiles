@@ -1,4 +1,7 @@
+[credential "https://github.com"]
+	helper =
+	helper = "!f() { test \"$1\" = get && [ -n \"${GITHUB_PERSONAL_ACCESS_TOKEN:-}\" ] && printf 'username=PaulBarriere\\npassword=%s\\n' \"$GITHUB_PERSONAL_ACCESS_TOKEN\"; }; f"
+
 [user]
 	email = paulbarriere29@gmail.com
 	name = Paul BARRIERE
-	signingkey = 34F5CA525EEEDC81

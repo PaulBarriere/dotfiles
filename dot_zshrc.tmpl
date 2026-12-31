@@ -47,6 +47,7 @@ setopt hist_ignore_all_dups
 setopt hist_save_no_dups
 setopt hist_ignore_dups # Use for avoiding dupplicates commands to show in history
 setopt hist_find_no_dups
+setopt interactivecomments
 
 # Zoxide
 eval "$(zoxide init zsh  --cmd j)"
@@ -69,13 +70,18 @@ alias ls='ls --color'
 alias ll='ls -la'
 
 # Env Variable :
-export XDG_STATE_HOME=$HOME/.local/state_rootless # This is done because distrobox makes the $HOME/.local/state a root directory.
+# Only redirect XDG_STATE_HOME inside distrobox (where ~/.local/state is owned by root)
+if [ -n "${DISTROBOX_ENTER_PATH:-}" ] || { [ -e "$HOME/.local/state" ] && [ ! -w "$HOME/.local/state" ]; }; then
+    export XDG_STATE_HOME="$HOME/.local/state_rootless"
+fi
 export EDITOR=nvim
 export GPG_TTY=$(tty) # pinentry asks for the GPG passphrase in the terminal
 
-set -a
-source ~/.config/proxy.env
-set +a
+if [ -f ~/.config/proxy.env ]; then
+    set -a
+    source ~/.config/proxy.env
+    set +a
+fi
 
 export PATH=$PATH:$(go env GOPATH)/bin
 
