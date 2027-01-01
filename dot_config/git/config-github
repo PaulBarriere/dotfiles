@@ -1,6 +1,6 @@
 [credential "https://github.com"]
 	helper =
-	helper = "!f() { test \"$1\" = get && [ -n \"${GITHUB_PERSONAL_ACCESS_TOKEN:-}\" ] && printf 'username=PaulBarriere\\npassword=%s\\n' \"$GITHUB_PERSONAL_ACCESS_TOKEN\"; }; f"
+	helper = "!f() { test \"$1\" = get || exit 0; [ -z \"${GITHUB_PERSONAL_ACCESS_TOKEN:-}\" ] && [ -f ~/.config/zsh/secrets.zsh ] && . ~/.config/zsh/secrets.zsh; [ -n \"${GITHUB_PERSONAL_ACCESS_TOKEN:-}\" ] && printf 'username=PaulBarriere\\npassword=%s\\n' \"$GITHUB_PERSONAL_ACCESS_TOKEN\"; }; f"
 
 [user]
 	email = paulbarriere29@gmail.com

@@ -1,0 +1,21 @@
+{
+{{- if eq .work_employer "edf" }}
+  "skipWebFetchPreflight": true,
+{{- end }}
+  "pluginConfigs": {
+    "cc-plugin-agents-md@builtin": {
+      "options": {
+        "instructionFiles": "claude-md-and-agents-md"
+      }
+    }
+  }{{ if eq .work_employer "edf" }},
+  "env": {
+    "HTTP_PROXY": "http://vip-users.proxy.edf.fr:3131",
+    "HTTPS_PROXY": "http://vip-users.proxy.edf.fr:3131",
+    "NO_PROXY": "localhost,127.0.0.1,::1,.edf.fr,edf.fr,.myelectricnetwork.com,si-devops-mirror.edf.fr,si-devops-repository.edf.fr,si-devops-gitlab.edf.fr",
+    "NODE_EXTRA_CA_CERTS": "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem",
+    "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC": "1"
+  }
+{{- else }}
+{{- end }}
+}

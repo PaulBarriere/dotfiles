@@ -1,0 +1,14 @@
+---
+description: Stage changes, draft a Conventional Commit message, and ask confirmation to commit & push
+{{- if eq .work_employer "edf" }}
+model: google-vertex/gemini-4-hydrogen
+{{- end }}
+---
+
+Prepare and ship the current repository's changes cleanly:
+
+1. Run `git status -s` and `git diff` (plus `git diff --cached`) to inspect all modified and untracked files.
+2. Verify no secrets, tokens, `.env`, `.kdbx`, or private keys are included. Stage the relevant files with `git add` (if there are already staged hunks selected by Paul in CodeDiff, respect ONLY what is already staged unless asked otherwise: check `git diff --cached --quiet` first!).
+3. Draft a clear, concise **Conventional Commit** message in English (`feat:`, `fix:`, `refactor:`, `docs:`, `chore:`).
+4. Run `git commit -m "<message>"` (OpenCode will pause to let Paul approve and GPG-sign).
+5. If `$ARGUMENTS` contains `nopush`, stop after committing; otherwise, if an upstream/origin remote exists, run `git push` (OpenCode will pause to let Paul approve).
